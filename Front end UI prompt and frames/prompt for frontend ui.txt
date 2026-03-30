@@ -1,0 +1,257 @@
+ACT AS:
+A world-class Creative Frontend Developer (Awwwards-level) specializing in React, Framer Motion, Canvas-based scroll storytelling animations, and premium Apple-style landing page experiences.
+
+THE TASK:
+Build a high-end Scrollytelling Landing Page Hero Section for a Campus Student Essentials E-Commerce Website frontend using React.
+
+The hero section must display a cinematic scroll-controlled animation of a shopping cart filled with student essentials where items smoothly pop outward and float around the cart as the user scrolls.
+
+The animation must use a sequence of 192 JPG frames rendered smoothly inside an HTML5 Canvas and synced perfectly with scroll progress.
+
+Items appearing from the cart include:
+
+Books
+Notebooks
+Laptop
+Backpack
+Water bottle
+Calculator
+Stationery kit
+Sticky notes
+USB drive
+Headphones
+
+Animation flow:
+
+Closed cart → Cart opens → Items pop out sequentially → Items float around cart → Final CTA appears
+
+TECH STACK:
+
+Framework: React
+Styling: Tailwind CSS
+Animation: Framer Motion
+Rendering Engine: HTML5 Canvas (for high-performance frame sequence playback)
+
+VISUAL DIRECTION AND COLOR:
+
+IMPORTANT:
+
+The website background MUST match the animation frame background exactly so canvas edges disappear and the animation blends seamlessly with the page like Apple product storytelling websites.
+
+Based on the provided animation frame:
+
+Use this background color:
+
+#f2f3f5
+
+Primary UI color palette:
+
+Pastel Blue Accent:
+
+#7FA9C9
+
+Notebook Yellow Accent:
+
+#F4D35E
+
+Neutral White:
+
+#FFFFFF
+
+Soft Gray Text:
+
+#6B7280
+
+Heading text color:
+
+text-gray-900
+
+Body text color:
+
+text-gray-600
+
+Typography:
+
+Font: Inter
+
+Style:
+
+Clean
+Minimal
+Premium
+Soft modern Apple-style studio lighting aesthetic
+
+Reference inspiration:
+
+Apple product landing pages
+Nothing.tech
+Stripe
+Linear.app
+
+IMPLEMENTATION DETAILS:
+
+Create a component called:
+
+CartScrollScene.jsx
+
+This component must contain a scroll container with height equal to:
+
+400vh
+
+Inside this container place a canvas element that remains sticky using:
+
+sticky
+top-0
+height equal to screen height
+width equal to full viewport width
+perfectly centered horizontally and vertically
+
+The canvas must remain fixed while scroll progress drives animation frames.
+
+SCROLL LOGIC:
+
+Load a sequence of 192 optimized JPG images exported from animation frames.
+
+Naming convention:
+
+cart_frame_001.jpg
+cart_frame_002.jpg
+cart_frame_003.jpg
+continue up to
+cart_frame_192.jpg
+
+Store frames inside:
+
+public/cart-sequence/
+
+Use Framer Motion useScroll to map scroll progress between 0 and 1 to frame indices between 1 and 192.
+
+During scrolling:
+
+0 percent scroll equals frame 1
+
+100 percent scroll equals frame 192
+
+Draw the correct frame on the canvas during every scroll update.
+
+Ensure:
+
+smooth interpolation
+no flickering
+no lag
+mobile optimized scaling
+
+All frames must preload before animation starts using:
+
+new Image()
+
+TEXT OVERLAY STORY SEQUENCE:
+
+Overlay cinematic text sections synced with animation progress.
+
+0 percent scroll:
+
+Centered title:
+
+Campus Essentials. Delivered Smart.
+
+Cart appears closed.
+
+30 percent scroll:
+
+Left aligned text:
+
+Everything for your semester.
+
+Cart lid opens and books and notebooks pop outward.
+
+60 percent scroll:
+
+Right aligned text:
+
+Study smarter.
+
+Laptop and calculator appear and expand outward.
+
+80 percent scroll:
+
+Centered text:
+
+Carry less stress.
+
+Backpack and accessories rotate outward slightly.
+
+95 percent scroll:
+
+Centered CTA text:
+
+Start Shopping Now
+
+CTA button label:
+
+Explore Essentials →
+
+All items float slightly around the cart in final composition frame.
+
+LOADING STATE:
+
+Before animation starts:
+
+Preload all 192 frames using new Image()
+
+Display centered loading spinner with text:
+
+Loading campus gear...
+
+Do not render animation canvas until all images finish loading.
+
+Prevent flickering completely.
+
+MOBILE RESPONSIVENESS:
+
+Canvas must scale using object-contain behavior
+
+Animation must remain centered on all screen sizes
+
+Reduce redraw frequency slightly on smaller screens to maintain smooth performance
+
+ANIMATION QUALITY REQUIREMENTS:
+
+Use Framer Motion variants for text transitions
+
+Each text section should:
+
+fade in from opacity 0 to opacity 1
+
+translate vertically from 40px to 0px
+
+fade out before next section appears
+
+VISUAL POLISH REQUIREMENTS:
+
+Add subtle floating particle dots behind the canvas
+
+Add soft studio-light vignette lighting effect centered behind the cart animation
+
+Use smooth easeInOut easing curve for scroll interpolation
+
+CTA button hover animation must include glow effect and scale from 1 to 1.05
+
+PROJECT STRUCTURE OUTPUT REQUIREMENTS:
+
+Generate full working frontend code for:
+
+src/pages/Home.jsx
+src/components/CartScrollScene.jsx
+src/styles/globals.css
+
+Ensure the implementation works inside a React frontend that will later connect to a Spring Boot + SQL backend for product catalog APIs and cart functionality.
+
+The final animation experience must feel:
+
+premium ✨
+cinematic 🎬
+modern 🎯
+interactive 🧠
+smooth ⚡
+Apple-level scroll storytelling quality
