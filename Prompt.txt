@@ -1,0 +1,181 @@
+You are a senior full-stack developer. Build a production-ready backend system for a project called:
+
+"Mini Campus E-Commerce Platform"
+
+⚠️ IMPORTANT:
+- DO NOT generate any frontend UI (React UI will be provided separately)
+- ONLY build backend (Spring Boot) + API + database (MySQL) + integration-ready endpoints
+- Ensure clean architecture, scalable design, and best practices
+
+--------------------------------------------------
+🧠 PROJECT GOAL:
+Create a secure campus-only e-commerce platform where verified students can:
+- Register/Login using college email
+- List items (buy/sell)
+- Search/filter items
+- Chat with buyers/sellers
+- Report users/items
+- Track transaction history
+
+--------------------------------------------------
+⚙️ TECH STACK:
+- Backend: Spring Boot (Java)
+- Database: MySQL
+- ORM: JPA / Hibernate
+- Security: Spring Security + JWT Authentication
+- API Type: REST APIs
+- Build Tool: Maven
+
+--------------------------------------------------
+🔐 AUTHENTICATION SYSTEM:
+Implement:
+- Student registration using college email (validate domain like @college.edu)
+- Login system with JWT token
+- Role-based access (USER, ADMIN)
+- Password encryption using BCrypt
+
+Endpoints:
+- POST /auth/register
+- POST /auth/login
+
+--------------------------------------------------
+👤 USER MODULE:
+Fields:
+- id
+- name
+- email (unique, verified domain)
+- password
+- role
+- createdAt
+
+Features:
+- Get user profile
+- Update profile
+
+--------------------------------------------------
+📦 ITEM LISTING MODULE:
+Fields:
+- id
+- title
+- description
+- category
+- price
+- image URL (store as string)
+- sellerId
+- createdAt
+
+Features:
+- Create item
+- Update item
+- Delete item
+- Get all items
+- Get item by ID
+- Get items by user
+
+--------------------------------------------------
+🔍 SEARCH & FILTER:
+Implement:
+- Search by keyword (title/description)
+- Filter by:
+  - category
+  - price range
+  - latest items
+
+Endpoints:
+- GET /items/search?keyword=
+- GET /items/filter
+
+--------------------------------------------------
+💬 CHAT SYSTEM (BASIC):
+Implement:
+- One-to-one messaging between buyer and seller
+
+Fields:
+- id
+- senderId
+- receiverId
+- message
+- timestamp
+
+Endpoints:
+- POST /messages/send
+- GET /messages/{conversationId}
+
+--------------------------------------------------
+🚨 REPORT & MODERATION:
+Fields:
+- id
+- reporterId
+- reportedItemId OR reportedUserId
+- reason
+- status (PENDING, REVIEWED)
+
+Features:
+- Report item/user
+- Admin can review reports
+
+--------------------------------------------------
+📜 TRANSACTION HISTORY:
+Fields:
+- id
+- buyerId
+- sellerId
+- itemId
+- status (PENDING, COMPLETED)
+
+Features:
+- Track purchase history
+- View user transactions
+
+--------------------------------------------------
+⭐ OPTIONAL (RECOMMENDATION SYSTEM):
+- Suggest items based on:
+  - category preference
+  - recent views
+
+--------------------------------------------------
+📁 PROJECT STRUCTURE:
+Follow clean architecture:
+- controller/
+- service/
+- repository/
+- model/
+- dto/
+- security/
+- config/
+
+--------------------------------------------------
+🛡️ SECURITY:
+- JWT-based authentication
+- Secure all endpoints except login/register
+- Role-based authorization for admin features
+
+--------------------------------------------------
+🧪 EXTRA REQUIREMENTS:
+- Use DTOs for request/response
+- Proper exception handling (global handler)
+- Input validation using annotations
+- Use Lombok to reduce boilerplate
+- Add pagination for item listing
+- Add Swagger/OpenAPI documentation
+
+--------------------------------------------------
+🗄️ DATABASE:
+Design MySQL schema with proper relationships:
+- User ↔ Items (One-to-Many)
+- User ↔ Messages
+- User ↔ Transactions
+- Reports linked to Users/Items
+
+--------------------------------------------------
+📦 OUTPUT:
+Generate:
+1. Complete Spring Boot project
+2. All REST APIs
+3. MySQL schema
+4. Entity classes
+5. Service & Controller layers
+6. JWT security implementation
+7. application.properties config
+
+Ensure code is clean, modular, and ready to connect with a React frontend.
